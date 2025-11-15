@@ -1,0 +1,36 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "diza_finalavanzada API", "version": "1.0.0" },
+  "servers": [{ "url": "http://localhost:8080" }],
+  "paths": {
+    "/auth/register": { "post": { "summary": "Register", "responses": { "201": { "description": "Created" } } } },
+    "/auth/login":    { "post": { "summary": "Login",    "responses": { "200": { "description": "OK" } } } },
+    "/events":        { "get":  { "summary": "SSE",      "responses": { "200": { "description": "OK" } } } },
+
+    "/api/me":        { "get":  { "summary": "Profile",  "responses": { "200": { "description": "OK" } } } },
+
+    "/api/alchemists": { "get": { "summary": "List alchemists", "responses": { "200": { "description": "OK" } } },
+                         "post":{ "summary": "Create alchemist", "responses": { "201": { "description": "Created" } } } },
+
+    "/api/materials": { "get": { "summary": "List materials", "responses": { "200": { "description": "OK" } } },
+                        "post":{ "summary": "Create material", "responses": { "201": { "description": "Created" } } } },
+    "/api/materials/{id}": {
+      "get":    { "summary": "Get material", "responses": { "200": { "description": "OK" }, "404": { "description": "Not Found" } } },
+      "put":    { "summary": "Update material", "responses": { "200": { "description": "OK" }, "404": { "description": "Not Found" } } },
+      "delete": { "summary": "Delete material", "responses": { "204": { "description": "No Content" } } }
+    },
+
+    "/api/missions": { "get": { "summary": "List missions", "responses": { "200": { "description": "OK" } } },
+                       "post":{ "summary": "Create mission", "responses": { "201": { "description": "Created" } } } },
+    "/api/missions/{id}": {
+      "get":    { "summary": "Get mission", "responses": { "200": { "description": "OK" }, "404": { "description": "Not Found" } } },
+      "put":    { "summary": "Update mission", "responses": { "200": { "description": "OK" }, "404": { "description": "Not Found" } } },
+      "delete": { "summary": "Delete mission", "responses": { "204": { "description": "No Content" } } }
+    },
+
+    "/api/transmutations": { "get": { "summary": "List transmutations", "responses": { "200": { "description": "OK" } } },
+                             "post":{ "summary": "Queue transmutation", "responses": { "201": { "description": "Created" } } } },
+
+    "/api/audits": { "get": { "summary": "List audits", "responses": { "200": { "description": "OK" } } } }
+  }
+}
